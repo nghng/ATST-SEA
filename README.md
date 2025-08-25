@@ -115,3 +115,10 @@ One of the difficult parts of doing research on audio self-supervised learning i
                                                         None])
     ```
                                     
+# Installation Note
+``` pip install -e .```
+
+``` pip install numpy<2```
+
+``` pip install pandas==1.5.3```
+

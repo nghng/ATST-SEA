@@ -532,7 +532,7 @@ class PSDSEval:
         return cts, tp_ratio, fp_rate, ct_rate
 
 
-    def add_operating_point_single_thread(self, detections, info=None):
+    def add_operating_point_single_thread(self, detections, info=None, weighted=False):
         if self.ground_truth is None:
             raise PSDSEvalError("Ground Truth must be provided before "
                                 "adding the first operating point")
@@ -986,7 +986,7 @@ class PSDSEval:
         return PSDROC(xp=tpr_efpr.xp, yp=etpr, std=tpr_efpr.std,
                     mean=tpr_efpr.mean)
 
-    def psds(self, alpha_ct=0.0, alpha_st=0.0, max_efpr=None, en_interp=False):
+    def psds(self, alpha_ct=0.0, alpha_st=0.0, max_efpr=None, en_interp=False, weighted=False):
         """Computes PSDS metric for given system
 
         Args:

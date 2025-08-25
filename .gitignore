@@ -6,3 +6,6 @@ tmp*
 nohup.out
 ckpts
 logs
+.vscode
+build/
+*.ckpt

@@ -8,7 +8,7 @@ import time
 import warnings
 import math
 from pytorch_lightning import LightningModule
-from transformers.optimization import AdamW
+from torch.optim import AdamW
 from audiossl.utils.common import cosine_scheduler_step,get_params_groups
 from torch import nn
 import torch

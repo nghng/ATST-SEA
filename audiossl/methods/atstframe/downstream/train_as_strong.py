@@ -91,9 +91,9 @@ def run(args, pretrained_module):
             )
     strategy = None if n_gpus == 1 else DDPStrategy(find_unused_parameters=False)
     trainer: Trainer = Trainer(
-        strategy=strategy,
+        strategy=DDPStrategy(find_unused_parameters=False),
         num_sanity_val_steps=3,
-        flush_logs_every_n_steps=10,
+        log_every_n_steps=1010,
         sync_batchnorm=False,
         accelerator="gpu",
         devices=args.nproc,
