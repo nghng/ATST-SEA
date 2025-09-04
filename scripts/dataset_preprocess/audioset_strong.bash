@@ -7,26 +7,37 @@
 # |------the raw audioset tsv files here 
 # |------(audioset_eval_strong.tsv, audioset_train_strong.tsv provided in our home page)
 # With this directory path, give the absolute ROOT_PATH as the bash input.
-DATA_ROOT=$1
+DATA_ROOT=/home/hungle/Workspace/Datasets/AudioSet/audiossl_test/root
 meta_path="$DATA_ROOT/meta/"
 cd ./audioset_strong
 # 1. Transform the raw meta data (train/eval) into DCASE format + Generate duration files for evaluation
 echo "Step1: Generate raw meta data .tsv file in DCASE format"
 python gen_tsv.py --root_path $meta_path
 
-# 2. Extract the common labels shared by the train/eval datasets
+# # 2. Extract the common labels shared by the train/eval datasets
 echo "Step2: Extract common labels shared by the train/eval datasets"
 python common_label_filtrate.py --root_path $meta_path
 
-# 3. Remove the intersected events in a single file from the train/eval datasets
-# E.g. In 1.wav, there may exists two "Dog" events, where the meta file may in the following shape:
-# filename | event_label | onset | offset |
-#    1.wav |    Dog      | 0.02  | 1.12   |
-#    1.wav |    Dog      | 0.82  | 2.02   |
-# The two same events are intersected in the timestamps, so we process them into 1 single event:
-#    1.wav |    Dog      | 0.02  | 2.02   |
+# # 3. Remove the intersected events in a single file from the train/eval datasets
+# # E.g. In 1.wav, there may exists two "Dog" events, where the meta file may in the following shape:
+# # filename | event_label | onset | offset |
+# #    1.wav |    Dog      | 0.02  | 1.12   |
+# #    1.wav |    Dog      | 0.82  | 2.02   |
+# # The two same events are intersected in the timestamps, so we process them into 1 single event:
+# #    1.wav |    Dog      | 0.02  | 2.02   |
 echo "Step3: Remove conflicted intersected events in a single file"
 python intersected_event_filtrate.py --root_path $meta_path
+
+echo "Step4: Copy placeholder files"
+cp $meta_path/eval/eval_common.tsv $meta_path/train/train_common.tsv 
+cp $meta_path/eval/eval_durations.tsv $meta_path/train/train_durations.tsv 
+cp $meta_path/eval/eval_rm_intersect.tsv $meta_path/train/train_rm_intersect.tsv 
+
+echo "Successfully, let's go"
+
+# After this
+# cd /home/hungle/Workspace/SED/audiossl/audiossl/methods/atstframe/shell/downtream/finetune_as_strong
+
 
 # 4. After that, your dictory should be like:
 # |ROOT_PATH

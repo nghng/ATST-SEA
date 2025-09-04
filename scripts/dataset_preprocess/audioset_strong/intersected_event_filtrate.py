@@ -51,10 +51,10 @@ def rm_intersec(df):
             return_df = return_df.append(pd.DataFrame({"filename": [file] * len(event_onsets), "onset": event_onsets, "offset": event_offsets, "event_label": [event] * len(event_onsets)}))
     return return_df
 
-train_df = pd.read_csv("./train/train_common.tsv", delimiter="\t")
+# train_df = pd.read_csv("./train/train_common.tsv", delimiter="\t")
 eval_df = pd.read_csv("./eval/eval_common.tsv", delimiter="\t")
 
-train_new = rm_intersec(train_df)
-train_new.to_csv("./train/train_rm_intersect.tsv", index=False, sep="\t")
+# train_new = rm_intersec(train_df)
+# train_new.to_csv("./train/train_rm_intersect.tsv", index=False, sep="\t")
 eval_new = rm_intersec(eval_df)
 eval_new.to_csv("./eval/eval_rm_intersect.tsv", index=False, sep="\t")

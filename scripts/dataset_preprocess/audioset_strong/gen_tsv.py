@@ -13,7 +13,7 @@ if not os.path.exists("./train"):
     os.mkdir("./train")
 if not os.path.exists("./eval"):
     os.mkdir("./eval")
-mode = ["eval", "train"]
+mode = ["eval"]
 # standard dcase label format: filename	onset	offset	event_label
 for m in mode:
     full_meta_df = pd.read_csv(f"./source/audioset_{m}_strong.tsv", delimiter="\t")

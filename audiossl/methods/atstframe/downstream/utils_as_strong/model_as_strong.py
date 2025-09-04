@@ -192,7 +192,7 @@ class FineTuningPLModule(LightningModule):
         # Enable parallel computing
         evaluation.g_parallel=True
         psds.g_parallel=True
-        
+        print("Calculating with out pen var")
         psds_score_scenario1 = compute_psds_from_operating_points(
             self.test_psds_buffer,
             self.config["data"]["test_tsv"],
