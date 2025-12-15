@@ -204,6 +204,7 @@ class DistillPLModule(LightningModule):
         # # calculate the metrics
         evaluation.g_parallel=True
         psds.g_parallel=True
+        print("Calculating with pen var")
         
         psds_score_scenario1 = compute_psds_from_operating_points(
             self.test_psds_buffer,
@@ -212,7 +213,7 @@ class DistillPLModule(LightningModule):
             dtc_threshold=0.7,
             gtc_threshold=0.7,
             alpha_ct=0,
-            alpha_st=0.0,
+            alpha_st=1,
             save_dir=os.path.join(save_dir, "scenario1"),
             weighted=False,
         )
@@ -225,7 +226,7 @@ class DistillPLModule(LightningModule):
             gtc_threshold=0.1,
             cttc_threshold=0.3,
             alpha_ct=0.5,
-            alpha_st=0.0,
+            alpha_st=1,
             save_dir=os.path.join(save_dir, "scenario2"),
             weighted=False,
         )

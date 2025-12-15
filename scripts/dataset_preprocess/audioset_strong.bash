@@ -7,7 +7,7 @@
 # |------the raw audioset tsv files here 
 # |------(audioset_eval_strong.tsv, audioset_train_strong.tsv provided in our home page)
 # With this directory path, give the absolute ROOT_PATH as the bash input.
-DATA_ROOT=/home/hungle/Workspace/Datasets/AudioSet/audiossl_test/root
+DATA_ROOT=/home/hungle/Workspace/Datasets/AudioSet/extracted_f_huggingface/sed_eval/nac_ehc_vad_full/root
 meta_path="$DATA_ROOT/meta/"
 cd ./audioset_strong
 # 1. Transform the raw meta data (train/eval) into DCASE format + Generate duration files for evaluation
@@ -32,6 +32,10 @@ echo "Step4: Copy placeholder files"
 cp $meta_path/eval/eval_common.tsv $meta_path/train/train_common.tsv 
 cp $meta_path/eval/eval_durations.tsv $meta_path/train/train_durations.tsv 
 cp $meta_path/eval/eval_rm_intersect.tsv $meta_path/train/train_rm_intersect.tsv 
+
+echo "Step 5: resample"
+python resample.py -i "$DATA_ROOT/data/eval" -o "$DATA_ROOT/data/eval_temp"
+
 
 echo "Successfully, let's go"
 
